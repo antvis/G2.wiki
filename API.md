@@ -291,6 +291,8 @@ Coord type | Description |
   `map` | Geographic coordinate system that supports different types of geographic projections.
   `helix` | coordinate system based on Archimedes.
 
+![coord](https://zos.alipayobjects.com/rmsportal/unscoqOzXxNseZjduvkQ.png)
+
 Cartesian coordinate system is the default coordinate，without the need to set additional configuration information.However, several other coordinate systems have their own configuration items。
 
 **polar**
