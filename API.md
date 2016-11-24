@@ -149,8 +149,8 @@ geometry | description
 `point`,`pointDodge`,`pointJitter` | Used to draw various point graphs。
 `path` |Path, unordered point connected by a line, commonly used with the path map of the drawing。
 `line` |Line, point in accordance with the x-axis connected into a line, constitute a line graph。
-`area`,`areaStack`| Area with the coordinate system constitutes a regional map, you can also specify the upper and lower range。
-`interval`, 'intervalDodge`,`intervalDodge`| Use the rectangle or arc, with the area to represent the relationship between the size of the graph, the general composition of bar charts, pie charts and other charts。
+`area`,`areaStack` | Area with the coordinate system constitutes a regional map, you can also specify the upper and lower range。
+`interval` 'intervalDodge`,`intervalDodge` | Use the rectangle or arc, with the area to represent the relationship between the size of the graph, the general composition of bar charts, pie charts and other charts。
 `polygon` | Polygons, can be used to build color chart, maps and other chart types。
 `edge` | A link between two points, used to construct the edges in the tree diagram, and the lines in the flow diagram。
 `schema`,`schemaDodge` | Custom graphics, used to build a box to be chart, candle charts and other charts。
@@ -165,10 +165,10 @@ The position of the geometry overlaps in some cases,like this:
 
 So we need to adjust the data so that the graphics do not overlap on the canvas. G2 supports the following data adjustments:
 
-* stack: The data values of the same classification are added up. For example, the data in the same category in the x-axis direction are summed in the order of y-axis, and the data adjustment is not overlapped.
-* jitter: The position of the data is slightly adjusted so that the mapped graphic positions no longer overlap.
-* dodge: The same category of data grouped in a range of uniform distribution
-* symmetric: So that the generated graphics center alignment
+* `stack`: The data values of the same classification are added up. For example, the data in the same category in the x-axis direction are summed in the order of y-axis, and the data adjustment is not overlapped.
+* `jitter`: The position of the data is slightly adjusted so that the mapped graphic positions no longer overlap.
+* `dodge`: The same category of data grouped in a range of uniform distribution
+* `symmetric`: So that the generated graphics center alignment
 
 ![point](https://zos.alipayobjects.com/basement/skylark/0ad680ae14791777075666209d17d9/attach/4080/900/image.png)
 ![interval](https://zos.alipayobjects.com/basement/skylark/0ad6383d14791777275124012d7559/attach/4080/900/image.png)
