@@ -60,6 +60,18 @@ var plotCfg = {
 ### chart.source(data, definitions)
 With this method you can set the data source and column definitions for the chart
 
+```js
+chart.source(data, {
+  genre: {
+    alias: 'game genre'
+  },
+  sold: {
+    min: 0,
+    max: 100
+  }
+});
+```
+
 #### data
 
 G2 data sources only support the most simple JSON:
@@ -74,13 +86,49 @@ var data = [
 ];
 ```
 
-The internal data in G2 is stored in the form of columns, similar to R's Frame, G2 will generally guess the type of data column, generate a different scale。
+#### definitions
+
+The internal data in G2 is stored in the form of columns, similar to R's Frame, G2 will generally guess the type of data column, generate a different scale, So in most cases you do not need to set column definitions.
 
 G2 Supported scale types:
 
-1. linear: Numeric field, said the data column is 0,1,2
-2. cat: Category field, such as 'Sports','Strategy'
-3. time: A special type of number that represents a continuous time
+1. linear: numeric field, said the data column is 0,1,2
+2. cat: category field, such as 'Sports','Strategy'
+3. time: a special type of number that represents a continuous time
 
 There are a few less frequently used types of metrics: log, pow, timeCat, and detailed information on [scale detail](scale)
+
+All the scales support the configuration items：
+
+* type: make this column to the type of scale
+* alias: alias of column
+* formatter(value): Format each value of this column
+* tickCount: Controls the number of ticks on the axis and the number of legend items on the legend
+* range: Control the proportion of the axis of the canvas, the default range is [0-1], you can modify this attribute control axis at both ends of the blank area
+
+`linear` scale has it own configuration items:
+
+* min: the minimum value of the column
+* max: the maximum value of the column
+* tickInterval: calculate ticks on the axis and the number of legend items on the legend,it can not be used with tickCount
+* nice: default 'true', change ticks to a human-friendly value, for example [3-97] to [0-100]
+
+`cat` scale has it own configuration items:
+
+* values: you can set the order of category items, the default order is the order in which the data appears.
+
+`time` scale has the items 'min','max','tickInterval','nice' as `linear`
+
+You can set all the column definitions in an object, or you can call the chart.col('colName',cfg) method
+
+### chart.col('colName', cfg);
+
+Sets the configuration information for a single column
+
+```js
+chart.col('sold',{min: 0, max: 100});
+```
+
+Unlike chart.source(), you can call chart.col() at any time
+
 
