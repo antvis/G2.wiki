@@ -5,6 +5,7 @@ The syntax elements of G2 include the following sections:
 * Set the data source, modify the data source and column definitions
 * Set the geometric element mapping
 * Change the coordinate system information
+* Use statistical functions
 * Set the guide elements to include axes, legends, tooltips and other guides
 
 ## create chart
@@ -185,6 +186,29 @@ There are two ways to use adjust：
    chart.interval(['dodge','stack']).position('x*y').color('c').shape('d');
   ```
 
-### chart.&lt;geom&gt();.&lt;attribute&gt();
+### chart.&lt;geom&gt;().&lt;chanel&gt;()
+
+G2 is the core concept of visual coding, visual coding is the core of the data to the visual channel mapping, G2 supports the following visual channels are:
+
+* position: Map the data to the x and y axes to differentiate the data
+* color: The data is mapped to color, to represent the different categories of data, different size values
+* shape: Map the data to a different shape
+* size: Map the data to a different size
+* opacity: Map the data to a different opacity.Use a different opacity to distinguish between different levels.
+
+```js
+chart.point().position('x*y').color('c');
+chart.point().position('genre*sold').color('red');
+```
+
+#### position
+
+The position is the only visual channel that can be used for both qualitative and quantitation coding. There are two separate visual channels in the vertical and horizontal directions on the two-dimensional plane. So the position property supports user input:
+
+* postion('colName')
+* positon('colName1*colName2')
+
+![point1](https://zos.alipayobjects.com/rmsportal/EhJdGOdWSPXdXNp.png)
+![point2](https://zos.alipayobjects.com/rmsportal/OOCyVlrQbBXoxWp.png)
 
 
