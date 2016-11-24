@@ -215,11 +215,11 @@ The `position` is the only visual channel that can be used for both qualitative 
 
 The color can be divided into three visual channels: brightness, saturation and hue, in which the first two can be regarded as quantitative and ordered visual channels, and the tones are qualitative visual channels. And we do not distinguish between these three visual channels in G2, so we think that color is both a sort of quantitative visual channel. So the color method has more shortcuts:
 
-* color ( 'colName'), which uses the default callback function to read the colors in a built-in array for color mapping
-* color ( 'colName', colors), which specifies the color type of the map, usually mapped to categorical data
-* color ( 'colName', 'color1-color2-colorn'), specifies the gradient of the color in which the quantized (continuous) data is mapped to this gradient path
-* color('colName', callback), use the callback function to determine the color
-* color ( 'red'), directly specify constants without data mapping
+* **color ( 'colName')**, which uses the default callback function to read the colors in a built-in array for color mapping
+* **color ( 'colName', colors)**, which specifies the color type of the map, usually mapped to categorical data
+* **color ( 'colName', 'color1-color2-colorn')**, specifies the gradient of the color in which the quantized (continuous) data is mapped to this gradient path
+* **color('colName', callback)**, use the callback function to determine the color
+* **color ( 'red')**, directly specify constants without data mapping
 
 ```js
 chart.intervalStack().position('cut*price').color('clarity')
@@ -232,10 +232,10 @@ chart.polygon().position(Stat.map.region('State', mapData)).color('Population','
 
 `shape` support the following several ways：
 
-* shape('colName'), which uses the default callback function to read the shapes in a built-in array for shape mapping
-* shape('colName',shapes), which specifies the shape type of the map, usually mapped to categorical data
-* shape('colName', callback), use the callback function to determine the shape
-* shape('circle') directly specify constants without data mapping
+* **shape('colName')**, which uses the default callback function to read the shapes in a built-in array for shape mapping
+* **shape('colName',shapes)**, which specifies the shape type of the map, usually mapped to categorical data
+* **shape('colName', callback)**, use the callback function to determine the shape
+* **shape('circle')** directly specify constants without data mapping
 
 Different geometry has different shapes：
 
@@ -252,10 +252,10 @@ schema| 'box','candle'| At present, only support box diagram, K-line graph
 
 `size` support the following several ways：
 
-* size('colName'), map column data to size, usually mapped to continuous data
-* size('colName', 'max','min'), specify the maximum and minimum values to calculate the size of the geometry
-* size('colName',callback), use the callback function to determine the size
-* size(10), directly specify constants without data mapping
+* **size('colName')**, map column data to size, usually mapped to continuous data
+* **size('colName', 'max','min')**, specify the maximum and minimum values to calculate the size of the geometry
+* **size('colName',callback)**, use the callback function to determine the size
+* **size(10)**, directly specify constants without data mapping
 
 ```js
 
