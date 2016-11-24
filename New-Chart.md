@@ -1,6 +1,7 @@
 ## Adding New Charts
 
 Adding a chart requires only a few simple steps:
+
 1. create a new script to load g2 file
 2. Create a chart container
 3. draw the chart
