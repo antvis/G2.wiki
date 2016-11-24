@@ -291,13 +291,6 @@ Coord type | Description |
   `map` | Geographic coordinate system that supports different types of geographic projections.
   helix | coordinate system based on Archimedes.
 
-![rect](https://g2.alipay.com/static/demoImg/01-point/scatter-a.png)
-![polar](https://g2.alipay.com/static/demoImg/16-polar/polar-interval.png)
-![plus](https://g2.alipay.com/static/demoImg/16-polar/polar-box.png)
-![pie](https://g2.alipay.com/static/demoImg/05-pie/pie.png)
-![map](https://g2.alipay.com/static/demoImg/10-map/world-albers.png)
-![helix](https://g2.alipay.com/static/img/helix.png)
-
 Cartesian coordinate system is the default coordinate，without the need to set additional configuration information.However, several other coordinate systems have their own configuration items。
 
 **polar**
