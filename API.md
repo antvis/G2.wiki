@@ -1,4 +1,3 @@
-## API
 
 The syntax elements of G2 include the following sections:
 
@@ -8,11 +7,11 @@ The syntax elements of G2 include the following sections:
 * Change the coordinate system information
 * Set the guide elements to include axes, legends, tooltips and other guides
 
-### create chart
+## create chart
 
 When you create a chart, you only need to set the chart's container, width, height, and background information
 
-#### new Chart(cfg)
+### new Chart(cfg)
 
 cfg: Detailed configuration parameters
 
@@ -38,7 +37,7 @@ var chart = new G2.Chart({
   + border: `Object` border of the chart
   + background: `Object` background of the chart
 
-```
+```js
 var plotCfg = {
   margin: [10,20,20,30], // 边距设置，接受参数同 css 的 margin
   border: {
@@ -56,4 +55,32 @@ var plotCfg = {
  
 ```
 
+## data operation methods
+
+### chart.source(data, definitions)
+With this method you can set the data source and column definitions for the chart
+
+#### data
+
+G2 data sources only support the most simple JSON:
+
+```js
+var data = [
+  {genre: 'Sports', sold: 275},
+  {genre: 'Strategy', sold: 115},
+  {genre: 'Action', sold: 120},
+  {genre: 'Shooter', sold: 350},
+  {genre: 'Other', sold: 150},
+];
+```
+
+The internal data in G2 is stored in the form of columns, similar to R's Frame, G2 will generally guess the type of data column, generate a different scale。
+
+G2 Supported scale types:
+
+1. linear: Numeric field, said the data column is 0,1,2
+2. cat: Category field, such as 'Sports','Strategy'
+3. time: A special type of number that represents a continuous time
+
+There are a few less frequently used types of metrics: log, pow, timeCat, and detailed information on [scale detail](scale)
 
