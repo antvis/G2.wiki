@@ -289,7 +289,7 @@ Coord type | Description |
   `plus` | A polar coordinate system in which there is a hollow, radius is not a coordinate system constructed from the center of the circle.
   `theta` | A special polar coordinate system, fixed in radius, maps data only to angles and is commonly used to implement pie charts.
   `map` | Geographic coordinate system that supports different types of geographic projections.
-  helix | coordinate system based on Archimedes.
+  `helix` | coordinate system based on Archimedes.
 
 Cartesian coordinate system is the default coordinate，without the need to set additional configuration information.However, several other coordinate systems have their own configuration items。
 
@@ -302,6 +302,50 @@ Cartesian coordinate system is the default coordinate，without the need to set 
 * **radius** ， the radius of the coordinate system，in the range [0-1].
 * **inner**, the inner radius of the coordinate system,
 
+```js
+chart.coord('polar | plus | theta', {
+  radius: 0.5, // 设置半径，值为 0 至 1 的小数
+  inner: 0.3 // 内部极坐标系的半径，[0 - 1]的小数，对于 plus 坐标系，默认值为 0.5
+});
+```
+
+**map**
+
+For the map type of coordinate system, the situation is rather special, for different projection support different configuration parameters. At this time, you can copy the code below to use:
+
+```js
+// 适用于中国地图
+chart.coord('map', {
+ projection: 'albers', // 指定投影方法
+ basic: [110, 0, 25, 47], // 指定投影方法的基本参数，[λ0, φ0, φ1, φ2] 分别表示中央经度、坐标起始纬度、第一标准纬度、第二标准纬度
+ max: [16.573, -13.613], // 指定投影后最大的坐标点
+ min: [-27.187, -49.739] // 指定投影后最小的坐标点
+});
+// 适用于世界地图
+chart.coord('map', {
+ projection: 'albers', // 指定投影方法
+ basic: [0, 0, 0, 60], // 指定投影方法的基本参数，[λ0, φ0, φ1, φ2] 分别表示中央经度、坐标起始纬度、第一标准纬度、第二标准纬度
+ max: [161.89, 120.635], // 指定投影后最大的坐标点
+ min: [-144.485, -27.666] // 指定投影后最小的坐标点
+});
+// 适用于世界地图
+chart.coord('map', {
+ projection: 'mercator',
+ max: [180, 165.65], // 指定投影后最大的坐标点
+ min: [-180, -67.21] // 指定投影后最小的坐标点
+});
+```
+
+**helix**
+
+`helix` coordinate system can set 'startAngle' or 'endAngle'
+
+```js
+chart.coord('helix', {
+ startAngle:  Math.PI, // 螺旋线起点弧度
+ endAngle: 7 * Math.PI // 螺线线终点弧度
+});
+```
 
 
 
