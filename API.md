@@ -203,12 +203,68 @@ chart.point().position('genre*sold').color('red');
 
 #### position
 
-The position is the only visual channel that can be used for both qualitative and quantitation coding. There are two separate visual channels in the vertical and horizontal directions on the two-dimensional plane. So the position property supports user input:
+The `position` is the only visual channel that can be used for both qualitative and quantitation coding. There are two separate visual channels in the vertical and horizontal directions on the two-dimensional plane. So the position property supports user input:
 
 * postion('colName')
 * positon('colName1*colName2')
 
 ![point1](https://zos.alipayobjects.com/rmsportal/EhJdGOdWSPXdXNp.png)
 ![point2](https://zos.alipayobjects.com/rmsportal/OOCyVlrQbBXoxWp.png)
+
+#### color
+
+The color can be divided into three visual channels: brightness, saturation and hue, in which the first two can be regarded as quantitative and ordered visual channels, and the tones are qualitative visual channels. And we do not distinguish between these three visual channels in G2, so we think that color is both a sort of quantitative visual channel. So the color method has more shortcuts:
+
+* color ( 'colName'), which uses the default callback function to read the colors in a built-in array for color mapping
+* color ( 'colName', colors), which specifies the color type of the map, usually mapped to categorical data
+* color ( 'colName', 'color1-color2-colorn'), specifies the gradient of the color in which the quantized (continuous) data is mapped to this gradient path
+* color('colName', callback), use the callback function to determine the color
+* color ( 'red'), directly specify constants without data mapping
+
+```js
+chart.intervalStack().position('cut*price').color('clarity')
+chart.polygon().position(Stat.map.region('State', mapData)).color('Population','#e5f5e0-#31a354');
+```
+![color1](https://zos.alipayobjects.com/rmsportal/HByTteoZSWpfgtY.png)
+![color2](https://zos.alipayobjects.com/rmsportal/XbhNUSQBaTyACCj.png)
+
+#### shape
+
+`shape` support the following several ways：
+
+* shape('colName'), which uses the default callback function to read the shapes in a built-in array for shape mapping
+* shape('colName',shapes), which specifies the shape type of the map, usually mapped to categorical data
+* shape('colName', callback), use the callback function to determine the shape
+* shape('circle') directly specify constants without data mapping
+
+Different geometry has different shapes：
+
+geom 类型 | shape 类型 | 解释
+-------|---------|----
+point| 'circle','square','bowtie','diamond','hexagon','triangle','triangle-down',<br>'hollowCircle','hollowSquare','hollowBowtie','hollowDiamond',<br>'hollowHexagon','hollowTriangle','hollowTriangle-down',<br>'cross','tick','plus','hyphen','line'| The shapes are divided into hollow and solid
+line| 'line','smooth','dot','dash','dotSmooth','spline'| Many types of lines
+area| 'area','smooth','line','dotLine','smoothLine','dotSmoothLine'| [area] and [smooth] are filled with the contents of the regional map, the other chart is hollow line graph
+interval| 'rect','hollowRect','line','tick','stroke'| [HollowRect] is a hollow rectangle, [line] and [tick] are line segments, stroke: rectangle with borders
+polygon|'polygon','hollow','stroke'| polygon, hollow polygon and stroke: Polygon with border
+schema| 'box','candle'| At present, only support box diagram, K-line graph
+
+#### size
+
+`size` support the following several ways：
+
+* size('colName'), map column data to size, usually mapped to continuous data
+* size('colName', 'max','min'), specify the maximum and minimum values to calculate the size of the geometry
+* size('colName',callback), use the callback function to determine the size
+* size(10), directly specify constants without data mapping
+
+```js
+
+chart.point().position('x*y').size('z');
+chart.point().position('x*y').size('z', function(value){
+  return value / 100;
+});
+chart.point().position('x*y').size(20);
+```
+
 
 
