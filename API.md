@@ -131,4 +131,7 @@ chart.col('sold',{min: 0, max: 100});
 
 Unlike chart.source(), you can call chart.col() at any time
 
+## geometric
+
+### Chart.<Geom>()
 
