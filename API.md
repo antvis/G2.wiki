@@ -135,14 +135,13 @@ Unlike chart.source(), you can call chart.col() at any time
 
 ### Chart.&lt;geom&gt;([adjusts])
 
-G2 supports the following types geometry
-
 ```js
 chart.line().position('x*y');
 
 chart.interval().position('x*y').color('z');
 chart.interval(['dodge','stack']).position('x*y').color('z').shape('u');
 ```
+G2 supports the following types geometry
 
 geometry | description
 --- | ---
