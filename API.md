@@ -258,13 +258,57 @@ schema| 'box','candle'| At present, only support box diagram, K-line graph
 * **size(10)**, directly specify constants without data mapping
 
 ```js
-
 chart.point().position('x*y').size('z');
 chart.point().position('x*y').size('z', function(value){
   return value / 100;
 });
 chart.point().position('x*y').size(20);
 ```
+
+### chart.coord(type,cfg)
+
+```
+chart.coord();
+chart.coord('rect');
+chart.coord('polar');
+chart.coord('polar',{
+  startAngle: 0,
+  endAngle: Math.PI
+});
+```
+Chart.coord () is used to set different coordinate systems, in different coordinate systems in the form of geometry is not the same,The following is a histogram in different coordinate system performance：
+
+![coord1](https://zos.alipayobjects.com/basement/skylark/0ad680ae14790905900681748d17d9/attach/4080/900/image.png)
+
+G2 supports the following types of coordinate systems：
+
+Coord type | Description |
+---- | ----
+  `rect` | Cartesian coordinate system, currently only supports two-dimensional, from x, y two mutually perpendicular axis composition.
+  `polar`| Polar coordinate system, consisting of two dimensions, angle and radius.
+  `plus` | A polar coordinate system in which there is a hollow, radius is not a coordinate system constructed from the center of the circle.
+  `theta` | A special polar coordinate system, fixed in radius, maps data only to angles and is commonly used to implement pie charts.
+  `map` | Geographic coordinate system that supports different types of geographic projections.
+  helix | coordinate system based on Archimedes.
+
+![rect](https://g2.alipay.com/static/demoImg/01-point/scatter-a.png)
+![polar](https://g2.alipay.com/static/demoImg/16-polar/polar-interval.png)
+![plus](https://g2.alipay.com/static/demoImg/16-polar/polar-box.png)
+![pie](https://g2.alipay.com/static/demoImg/05-pie/pie.png)
+![map](https://g2.alipay.com/static/demoImg/10-map/world-albers.png)
+![helix](https://g2.alipay.com/static/img/helix.png)
+
+Cartesian coordinate system is the default coordinate，without the need to set additional configuration information.However, several other coordinate systems have their own configuration items。
+
+**polar**
+
+`polar`,`plus`,`theta` coordinate system has following several configuration items:
+
+* **startAngle** ,the starting angle, -Math.PI/2 by default
+* **endAngle** ,the end angle, 3 * Math.PI / 2 by default
+* **radius** ， the radius of the coordinate system，in the range [0-1].
+* **inner**, the inner radius of the coordinate system,
+
 
 
 
