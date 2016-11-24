@@ -133,7 +133,7 @@ Unlike chart.source(), you can call chart.col() at any time
 
 ## geometry
 
-### Chart.&lt;Geom&gt;([adjusts])
+### Chart.&lt;geom&gt;([adjusts])
 
 G2 supports the following types geometry
 
@@ -157,7 +157,7 @@ geometry | description
 `contour` | Used to draw **contour**。
 `heatmap` | Used to draw **heatmap**。
 
-### adjusts
+#### adjusts
 
 The position of the geometry overlaps in some cases,like this:
 
@@ -172,3 +172,20 @@ So we need to adjust the data so that the graphics do not overlap on the canvas.
 
 ![point](https://zos.alipayobjects.com/basement/skylark/0ad680ae14791777075666209d17d9/attach/4080/900/image.png)
 ![interval](https://zos.alipayobjects.com/basement/skylark/0ad6383d14791777275124012d7559/attach/4080/900/image.png)
+
+There are two ways to use adjust：
+
+* Use the geometry: pointJitter,pointDodge,intervalDodge,intervalStack and so on 
+  ```js
+   chart.pointDodge().position('x')
+   chart.intervalStack().position('x*y').color('z')
+  ```
+* Sets the parameters of the function
+  ```js
+   chart.point(['dodge']).position('x');
+   chart.interval(['dodge','stack']).position('x*y').color('c').shape('d');
+  ```
+
+### chart.&lt;geom&gt();.&lt;attribute&gt();
+
+
