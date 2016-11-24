@@ -306,8 +306,8 @@ Cartesian coordinate system is the default coordinate，without the need to set 
 
 ```js
 chart.coord('polar | plus | theta', {
-  radius: 0.5, // 设置半径，值为 0 至 1 的小数
-  inner: 0.3 // 内部极坐标系的半径，[0 - 1]的小数，对于 plus 坐标系，默认值为 0.5
+  radius: 0.5, // Sets the radius, a decimal number from 0 to 1
+  inner: 0.3 // The radius of the internal polar coordinate system, the fraction of [0 - 1], for the plus coordinate system, the default is 0.5
 });
 ```
 
@@ -316,25 +316,25 @@ chart.coord('polar | plus | theta', {
 For the map type of coordinate system, the situation is rather special, for different projection support different configuration parameters. At this time, you can copy the code below to use:
 
 ```js
-// 适用于中国地图
+// Applies to maps in China
 chart.coord('map', {
- projection: 'albers', // 指定投影方法
- basic: [110, 0, 25, 47], // 指定投影方法的基本参数，[λ0, φ0, φ1, φ2] 分别表示中央经度、坐标起始纬度、第一标准纬度、第二标准纬度
- max: [16.573, -13.613], // 指定投影后最大的坐标点
- min: [-27.187, -49.739] // 指定投影后最小的坐标点
+ projection: 'albers', // Specifies the projection method
+ basic: [110, 0, 25, 47], // Specify the basic parameters of the projection method, [λ0, φ0, φ1, φ2] denote the central longitude, the coordinate origin latitude, the first standard latitude, and the second standard latitude, respectively
+ max: [16.573, -13.613], // Specifies the maximum coordinate point after projection
+ min: [-27.187, -49.739] // Specifies the minmum coordinate point after projection
 });
 // 适用于世界地图
 chart.coord('map', {
- projection: 'albers', // 指定投影方法
- basic: [0, 0, 0, 60], // 指定投影方法的基本参数，[λ0, φ0, φ1, φ2] 分别表示中央经度、坐标起始纬度、第一标准纬度、第二标准纬度
- max: [161.89, 120.635], // 指定投影后最大的坐标点
- min: [-144.485, -27.666] // 指定投影后最小的坐标点
+ projection: 'albers', // Specifies the projection method
+ basic: [0, 0, 0, 60], // Specify the basic parameters of the projection method, [λ0, φ0, φ1, φ2] denote the central 
+ max: [161.89, 120.635], // Specifies the maximum coordinate point after projection
+ min: [-144.485, -27.666] // Specifies the minmum coordinate point after projection
 });
 // 适用于世界地图
 chart.coord('map', {
  projection: 'mercator',
- max: [180, 165.65], // 指定投影后最大的坐标点
- min: [-180, -67.21] // 指定投影后最小的坐标点
+ max: [180, 165.65], // Specifies the maximum coordinate point after projection
+ min: [-180, -67.21] // Specifies the minmum coordinate point after projection
 });
 ```
 
@@ -344,10 +344,19 @@ chart.coord('map', {
 
 ```js
 chart.coord('helix', {
- startAngle:  Math.PI, // 螺旋线起点弧度
- endAngle: 7 * Math.PI // 螺线线终点弧度
+ startAngle:  Math.PI, // The starting point of the spiral
+ endAngle: 7 * Math.PI // The end point of the spiral
 });
 ```
 
+Coordinate systems support the transformation operation：
 
+* **rotate (angle)**: coordinate system rotation, angle for the rotation angle, is a degree value.
+* **scale (sx, sy)**: coordinate system zoom, sx represents the x direction scaling, sy represents the y direction scaling.
+* **reflect ()**: coordinate system transpose, the x or y of the start, end value upside down
+* **transpose ()**: Transpose the x and y axes of the coordinate system.
+
+```js
+chart.coord().rotate(70).scale(1.5, 1.5).reflect('xy').transpose();
+````
 
