@@ -265,6 +265,70 @@ chart.point().position('x*y').size('z', function(value){
 chart.point().position('x*y').size(20);
 ```
 
+### chart.geom().style(cfg)
+
+In addition to being able to use visual channels to map to geometry, you can use the `style` method to set the properties of the geometry.
+
+```js
+chart.interval().position('x*y').style({
+	lineWidth: 2,
+	opacity: 0.8
+});
+```
+
+The basic configuration information for a graphic is as follows:
+
+* fill
+* fillOpacity
+* stroke
+* storkeOpacity
+* lineWidth
+* lineDash
+* opacity
+
+### chart.geom().labe()
+
+You can use the label method to set the text to be displayed on the drawing geometry.
+This method has two ways of using it:
+
+* .label('colName', cfg)
+* .label('colName*colName2...',callback, cfg)
+
+```js
+chart.point().position('x*y').label('c',{offset: 5});
+chart.point().position('x*y').label('c*d',function(c,d){
+	return c + '-' + d;
+});
+```
+The configuration items of label are as follows:
+
+```js
+chart.intervalStack().position ('x*y').label('z',{
+   offset: -16, // Distance of the text from the graphic
+   lableLine: false, // whether to show the point to the graphics cable, currently only pie chart support, the default is true, show the connection line
+   label: {
+     fontWeight: 'bold', // text thickness
+     fontFamily: 'Arial', // text font
+     fontSize: 12, // Text size
+     rotate: Math.PI, // text rotation angle, generally automatically calculated
+     textAlign: 'center' / / text alignment, it can be left center right, default to center
+   }, // All text-sharing configuration information
+   custom: false, // whether to use custom text, if it is true, then use html display text
+   renderer: function (text, item, index) {
+     // the function of formatting text, and modifiy the item
+   }}
+});
+```
+
+### chart.geom.tooltip('colName1*colName2')
+
+You can set a single geometry corresponding to the tooltip, you can specify multiple column names, generate the corresponding key-value pair。
+
+```js
+chart.interval().position('x*y').tooltip('z');
+```
+Chart tooltip configuration method chart.tooltip () method will be explained in more detail later [tooltip](#tooltip).
+
 ### chart.coord(type,cfg)
 
 ```
@@ -358,8 +422,8 @@ Coordinate systems support the transformation operation：
 
 ```js
 chart.coord().rotate(70).scale(1.5, 1.5).reflect('xy').transpose();
-````
-### statistical functions
+```
+## statistical functions
 
 G2 as a visualization tool for data analysis, provides a series of statistical functions, and integrated in the grammar. The statistical functions of G2 have the following functions:
 * Consolidate a data set into one piece of data or split into multiple records, such as the maximum, minimum, and interval values for a column of a data collection;
@@ -536,10 +600,172 @@ edgeView.edge()
 	.color('#ccc');
 ```
 
-As the node and the edge of the data source is different, so in practical applications, G2 will be the two as a different view to display, View the details of the `view`.
+As the node and the edge of the data source is different, so in practical applications, G2 will be the two as a different view to display, View the details of the [`view`](view).
 
 method|description|Examples
 -----|-----|---
 link('source*target',nodes)| Generates a link to the specified nodes| [example](https://g2.alipay.com/demo/13-link/tree.html)
 link.weight('source*target*value',nodes)| Generates a weighted link with the specified node| 
 link.weight('source*target*sourceValue*toValue',nodes)| Generates a weighted link with the specified node,width source node's value and target node's value| 
+
+## guide elements
+
+The guide element is intended to give the user a better understanding of the meaning of the chart, with different guide elements corresponding to different visual channels. Axis help users understand the position, whe Legend to help users understand the color chart, shape, size, and tooltip help to locate more detailed information.
+
+In addition to the common axis, legend, tooltip, but also need to show on the chart guide text, guide tag, guide range, guide image, and even use html display guide information.
+
+### axis
+
+Axis in the G2, as part of the coordinate system, so when the chart is generated, G2 will default to the chart to generate coordinate axis. Of course, also provides a variety of coordinate axis configuration support, the basic syntax is as follows:
+
+```js
+chart.axis ( 'colName', cfg); / / configuration axis configuration items
+chart.axis ( 'colName', false); / / does not display the corresponding axis
+chart.axis (false); // All axis are not displayed
+```
+
+#### chart.axis()
+
+This method provides three ways of using it：
+
+* chart.axis(enable) forbit or enable all the axis
+* chart.axis(columnName, enable) forbit or enable the specified column
+* chart.axis(columnName, cfg) set the configuration for the specified column
+
+The following figure shows the structure of the axes：
+![axis](https://zos.alipayobjects.com/basement/skylark/0ad6383d14778835584198165d2be6/attach/514/506/image.png)
+
+The complete configuration items for the axis are as follows:
+
+```js
+chart.axis ( 'dim', {
+  position: 'top', // set the display position of the axis, it can take the value top,bottom,left,right
+  formatter: function (dimValue) {
+    return (dimValue / 1000) .toFixed (0) + 'k';
+  }, // callback function, used to format the text displayed on the axis
+  line: {
+    lineWidth: 1, // Sets the width of the line
+    stroke: '#ccc' // Set the color of the line
+  }, // Sets the style of the coordinate axis, if the value is null, the coordinate axis graphic properties are not displayed
+ labels: {
+    label: {
+      textAlign: 'center', // text alignment direction, the value can be: left center right
+      fill: '# 404040', // The color of the text
+      fontSize: '12', // Text size
+      fontWeight: 'bold', // Text thickness
+      rotate: 30 // The rotation angle
+    }, // Set the display style of the axis text, if the value is null, do not display the axis text text attribute
+    autoRotate: true // whether the need for automatic rotation
+  },
+  title: {
+    fontSize: '12',
+    textAlign: 'center',
+    fill: '# 999',
+    fontWeight: 'bold'
+  }, // Axis heading setting, if the value is null, the title text property is not displayed
+  tickLine: {
+    lineWidth: 1,
+    stroke: '#ccc',
+    value: 5,
+  }, // the line corresponding to the coordinate point, null does not display the graphic properties
+  titleOffset: 45, / / ​​set the distance from the axis of the title
+  labelOffset: 20, // Distance of the axis text from the axis
+  grid: {
+    line: {
+      stroke: '# d9d9d9',
+      lineWidth: 1,
+      lineDash: [4, 4]
+    }, // Represents the type of grid lines, line polygon circle can only choose a graphics attribute
+    minorLine: 0, // Secondary line configuration item
+    minorCount: 0, // the number of secondary lines in the middle of the two Grid lines
+    odd: {
+      fill: 'red'
+    }, // If the value is null, it is not displayed. An odd number of background graphic properties inside a raster
+    even: {
+      fill: 'red'
+    } // If the value is null, it is not displayed. The even background graphic properties inside the grid
+  }, // coordinate axis grid line configuration information, the default is only the left side of the axis with a grid line, null is not displayed.
+  gridAlign: 'start' // The position of the grid with the alignment of the tick (tick), currently only supports start and middle
+});
+```
+
+### legend
+
+When you specify color, shape, size, G2 will automatically generate the corresponding legend.
+
+#### chart.legend()
+
+This method provides four ways of using it：
+
+* chart.legend(enable) forbit or enable all the legend
+* chart.legend(columnName, enable) forbit or enable the legend of specified column
+* chart.legend(columnName, cfg) set the configuration for the legend of specified column
+* chart.legend(cfg) set the configuration for all the legend
+
+The complete configuration items for the legend are as follows:
+
+```js
+chart.legend ({
+   position: 'right', // The position of the legend, 'top', 'left', 'right', 'bottom'. The default is 'right'.
+   leaveChecked: false, // whether to retain an item can not be unchecked, the default is false, that can not be unchecked.
+   title: null, // show whether the legend of the title, null is not displayed, the default top two bottom of the legend does not show.
+   spacingX: 10, // Used to adjust the position of the top or bottom when the horizontal distance between the children
+   spacingY: 12, // For the left or right position for the adjustment of the vertical distance between the children
+   unChecked: '#CCC', // Color of the marker when not selected
+   wordSpaceing: 2, // the distance between marker and text
+   dx: 5, // Horizontal offset
+   dy: 10, // vertical offset
+   itemWrap: false, / / whether automatic word wrap, the default is false, true for word wrap
+   word: {
+     fill: 'red'
+   }, // Text properties
+   back: {
+     fill: 'red'
+   } // Legend outside the border and background configuration information, is a rectangular graphics properties
+});
+```
+
+### tooltip
+
+When the mouse moves over the chart, the tooltip displays more detail on the chart.
+
+#### chart.tooltip()
+
+This method provides two ways of using it：
+
+* chart.tooltip(enable) forbit or enable tooltip 
+* chart.tooltip(cfg)  set the configuration for chart's tooltip
+
+The complete configuration items for the tooltip are as follows:
+
+```js
+chart.tooltip(true, {
+  title: null, // hide title
+  map: {// Used to reset the display of the tooltip
+    title: 'dim | const', // When you need to display the title, you can set the title in the map corresponding to the data source field or set to a constant
+    name: 'dim | const', // Set the name of the data source field or set to a constant
+    value: 'dim' // Set the value of the corresponding data source field
+  }, 
+  offset: 15, // Offset, Sets the offset of the tooltip display position from the x-axis
+  crosshairs: true, // Whether to show the tooltip of the auxiliary line, the default is false, do not show
+  crossLine: {// crosshairs is true, sets the style for the auxiliary line
+    stroke: '#666'
+  }, 
+  padding: [10, 10, 10, 10], //inner margin
+  back: {// Tooltip outline The border and background information of the configuration is a rectangle graphic property
+    fill: 'red'
+  }
+});
+```
+
+You can also use html custom tooltip:
+
+```js
+chart.tooltip(true, {
+  custom: true, // Indicates that a custom template display is used tooltip
+  html:  '<div class="ac-tooltip" style="position:absolute;visibility: hidden;"><h4 class="ac-title"></h4><table class="ac-list custom-table"></table></div>', //the html outer template
+  itemTpl: '<tr><td>{index}</td><td style="color:{color}">{name}</td><td>{value}k</td></tr>', // When using the html template for each display item, the default support index, color, name, value of these four fields。
+  offset: 50, // Offset, set the offset of the tooltip display position from the x-axis
+  customFollow: false // whether the tooltip will follow the mouse, defaults to true, and follows.
+});
+```
