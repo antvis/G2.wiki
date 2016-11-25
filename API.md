@@ -359,4 +359,187 @@ Coordinate systems support the transformation operation：
 ```js
 chart.coord().rotate(70).scale(1.5, 1.5).reflect('xy').transpose();
 ````
+### statistical functions
 
+G2 as a visualization tool for data analysis, provides a series of statistical functions, and integrated in the grammar. The statistical functions of G2 have the following functions:
+* Consolidate a data set into one piece of data or split into multiple records, such as the maximum, minimum, and interval values for a column of a data collection;
+* Common statistical operations on the data collection: mean, median, mode, variance and other common operations;
+* Support statistical methods nested, that can perform continuous statistical analysis operations.
+
+```js
+chart.interval().position(Stat.summary.sum('cut*price'));
+```
+
+According to the different ways of data processing, G2 provides the following statistical functions:
+
+* `summary`: summarizes the statistics, calculates the maximum, minimum, average, etc. of the data set;
+* `bin`: The bin methods partition a space, the data is divided into a region, and then nested summary statistics outside;
+* `smooth`: linear regression, non-linear regression and a variety of smooth interpolation algorithm;
+* `density`: the probability density of the sample;
+* `region`: calculation of numerical range, error interval;
+* `map`:  according to geographical names to obtain latitude and longitude information;
+* `treemap`: Used for drawing calculation of treemap.
+* `link`: Calculate the two endpoints of the edge
+
+#### summary
+
+method|description|Examples
+----- | ----- | ---
+summary.min ('x*y') | Calculate the minimum value of column y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/min.html)
+summary.max ('x*y') | Calculate the maximum value of column y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/max.html)
+summary.sum ('x*y') | Calculate the sum of columns y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/sum.html)
+summary.range ('x*y') | Calculate the difference between the maximum and minimum values ​​of column y, grouped by x |[example](https://antvis.github.io/G2-demo/examples/ Stat / range.html)
+summary.mean ('x*y') | Calculate the average of columns y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/mean.html)
+summary.median ('x*y') | Calculate the median of columns y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/median.html)
+summary.mode ('x*y') | Calculate the number of columns y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/mode.html)
+summary.sd ('x*y') | Calculate the standard deviation of columns y, grouped by x | [example](https://antvis.github.io/G2-demo/examples/stat/sd.html)
+summary.count ( 'x') | Calculate the number of individual groups after grouping by x | [example](https://antvis.github.io/G2-demo/examples/stat/count.html)
+summary.proportion ( 'x') | Calculate the ratio of the total number of groups by x | [example](https://antvis.github.io/G2-demo/examples/stat/proportion.html )
+summary.percent ('x*y') | Calculate the proportion of sum (y) for all data for each y |[example](https://antvis.github.io/G2-demo/examples/stat/percent.html)
+summary.cumulative ('x*y') | Calculate Cumulative Value | [example](https://antvis.github.io/G2-demo/examples/stat/accumulate.html)
+
+**note:**
+
+* `summary. <Method>` can accept multiple columns as arguments, such as `summary.max ( 'x')` or `summary.max ('x*y')`, with the last argument The following example (diamond data) indicates that the grouping is done by 'cut' and then the maximum 'price' for each group is calculated.
+
+```js
+  chart.point().position(Stat.summary.max('cut*price'));
+```
+
+**summary 统计函数生成的新字段**
+
+It should be noted that the following statistical functions in the statistical process will generate a new field:
++ `summary.count ('x')` The statistics are grouped by 'x' to compute the number of each packet, resulting in a new field <code>.. count</code>
++ `summary.percent ('x')` The statistics are grouped by 'x' to compute the sum of the sum of the x fields of each group and the sum of all the fields x and y to produce a new field <code> .. percent </code>
++ `summary.proportion ('x')` Statistics compute the number of x fields per packet divided by 'x', to create a new field <code> .. proportion </code>
+
+#### bin
+
+binWidth: used to specify how to divide the data, the default is 0.03, the x-axis, y-axis is divided into 1 / 0.03 about 33 slices, each fragment as a group.
+
+method|description|Examples
+----- | ----- | ---
+bin.dot('x*y', binWidth)| The x, y in accordance with a certain proportion of the division of multiple regions, the default 0.03, will fall into the region of the points x, y into a unified value|[example](https://antvis.github.io/G2-demo/examples/stat/bin-dot.html)
+bin.rect('x*y', binWidth)| The x, y in accordance with a certain proportion of the division of multiple regions, the default 0.03, will fall into the region of the points x, y into a unified value, you can get through the statistical function of a rectangular range|[example](https://antvis.github.io/G2-demo/examples/stat/bin-rect.html)
+bin.hex('x*y', binWidth)| The x, y in accordance with a certain proportion of the division of multiple regions, the default 0.03, will fall into the region of the points x, y into a unified value, you can get through the statistical function of a hexagonal range|[example](https://antvis.github.io/G2-demo/examples/stat/bin-hex.html)
+bin.quantile.letter('x*y',binWidth) | The quartile value of y is calculated and is generally used to form the box whisker graph|[示例](https://antvis.github.io/G2-demo/examples/stat/bin-quan.html)
+
+
+#### smooth
+
+method|description|Examples
+-----|-----|---
+smooth.linear('x*y')| Linear regression, to generate a linear regression line| [example](https://antvis.github.io/G2-demo/examples/stat/smooth.html)
+smooth.quadratic('x*y') | A second-order regression curve is generated|[example](https://antvis.github.io/G2-demo/examples/stat/smooth-two.html)
+smooth.cubic('x*y') | Generate a third-order regression curve|[example](https://antvis.github.io/G2-demo/examples/stat/smooth-cubic.html)
+smooth.log('x*y')| Log Regression Curve | --
+smooth.exp('x*y') | Power regression curve|[example](https://antvis.github.io/G2-demo/examples/stat/smooth-exp.html)
+smooth.loess.&lt;**kernelType**&gt;('x*y'[, bandWidth]) | Leoss regression curve | [example](https://antvis.github.io/G2-demo/examples/stat/smooth-loess.html)
+smooth.loess.&lt;**kernelType**&gt;('x*y*z'[, bandWidth]) | Leoss regression curve | [example](https://antvis.github.io/G2-demo/examples/stat/loess.html)
+
+**kernelType**：regression Curve function type, optional：uniform、triangular、epanechnikov、quartic、triweight、tricube、gaussian、cosine；
+
+**bandwidth**：Represents the percentage of the total bandwidth of the kernel function, which is optional and is the default0.01。
+
+* Stat.smooth.loess.uniform('x*y'[, bandWidth]) The regression curve of the discrete data is estimated based on the kernel function `uniform`；
+* Stat.smooth.loess.triangular('x*y'[, bandWidth]) The regression curve of the discrete data is estimated based on the kernel function `triangular`
+* Stat.smooth.loess.epanechnikov('x*y'[, bandWidth])  The regression curve of the discrete data is estimated based on the kernel function `epanechnikov`；
+* Stat.smooth.loess.quartic('x*y'[, bandWidth])The regression curve of the discrete data is estimated based on the kernel function `quartic`；
+* Stat.smooth.loess.triweight('x*y'[, bandWidth]) The regression curve of the discrete data is estimated based on the kernel function `triweight`；
+* Stat.smooth.loess.tricube('x*y'[, bandWidth]) The regression curve of the discrete data is estimated based on the kernel function `tricube`；
+* Stat.smooth.loess.gaussian('x*y'[, bandWidth]) The regression curve of the discrete data is estimated based on the kernel function `gaussian`；
+* Stat.smooth.loess.cosine('x*y'[, bandWidth]) The regression curve of the discrete data is estimated based on the kernel function `cosine`；
+
+
+#### density
+
+method|description|Examples
+-----|-----|---
+density.kernel.&lt;**kernelType**&gt;('x'[, bandwidth])| Nuclear density estimation probability density curve|[example](https://antvis.github.io/G2-demo/examples/stat/density-kernel.html)
+density.kernel.&lt;**kernelType**&gt;('x*y'[, bandwidth])| Nuclear density estimation probability density curve|[example](https://antvis.github.io/G2-demo/examples/stat/density.html)
+density.normal('x', 0.01) | Normal distribution estimation probability density |[example](https://antvis.github.io/G2-demo/examples/stat/density-normal.html)
+
+**kernelType**：type of kernel function, optional：uniform、triangular、epanechnikov、quartic、triweight、tricube、gaussian、cosine；
+
+**bandwidth**：represents the percentage of the total bandwidth of the kernel function, which is optional and is the default0.01。
+
+* Stat.density.uniform ( 'x' [, bandWidth]) Estimates the probability density function of the data based on the kernel function uniform;
+* Stat.density.triangular ( 'x' [, bandWidth]) Calculates the probability density function of the data according to the kernel function triangular;
+* Stat.density.epanechnikov ( 'x' [, bandWidth]) According to the kernel function epanechnikov estimate the probability density function of the data;
+* Stat.density.quartic ( 'x' [, bandWidth]) Calculates the probability density function of the data according to the kernel function quartic;
+* Stat.density.triweight ( 'x' [, bandWidth]) Evaluates the probability density function of the data from the kernel function triweight;
+* Stat.density.tricube ( 'x' [, bandWidth]) Estimates the probability density function of the data from the kernel function tricube;
+* Stat.density.gaussian ( 'x' [, bandWidth]) Estimates the probability density function of the data according to the kernel function gaussian;
+* Stat.density.cosine ( 'x' [, bandWidth]) Estimates the probability density function of the data from the kernel function cosine.
+
+#### region
+
+method|description|Examples
+-----|-----|---
+region.spread.range('x*y')| Calculate the maximum and minimum values of column y to form an array that is grouped by x| [example](https://antvis.github.io/G2-demo/examples/stat/spread-range.html)
+region.spread.sd('x*y')| Calculate the upper and lower bounds of the standard deviation of column y to form an array that is grouped by x| [example](https://antvis.github.io/G2-demo/examples/stat/spread-sd.html)
+
+#### map
+
+method|description|Examples
+-----|-----|---
+map.region('name') | Calculates the coordinate area of the graph for the corresponding name: `name` The place name, returned to the format: [[longitude1,longitude2,...], [latitude1, latitude2, ...]]. | [example](https://g2.alipay.com/demo/10-map/world-map.html)
+map.center('name') | Returns the coordinates of the center of the corresponding name area：`name` The place name, returned to the format: [[longitude1,longitude2,...], [latitude1, latitude2, ...]].| [示例](https://g2.alipay.com/demo/10-map/map-with-bubble.html)
+map.location('x*y') | According to the incoming x y geographic coordinates point to point to the corresponding location: `x` for longitude,` y` for latitude| [example](https://g2.alipay.com/demo/10-map/usa-map.html)
+
+Map the corresponding statistical functions will automatically generate two latitude and longitude fields:
+
+* ..long longitude
+* ..lant latitude
+
+#### treemap
+
+method|description|Examples
+-----|-----|---
+treemap('children*value')| Used to generate simple treemap | [example](https://g2.alipay.com/demo/09-treemap/mobile.html) 
+treemap.squarify('children*value')| Divided into proportionally appropriate rectangles | 
+treemap.sliceDice('children*value')| Is the alternation of vertical and horizontal division, for polar coordinates | [example](https://g2.alipay.com/demo/09-treemap/polar-slice-dice.html)
+
+Treemap statistical functions, are passed in `children` field and `value` field to calculate the scope of treemap, it will automatically generate two fields:
+
+* ..x, x coordinate of the direction of the axis, is a two-dimensional array, said the starting point and the end of the x coordinate
+* .. y, the coordinate position in the y-axis direction, is a two-dimensional array representing the y-coordinate of the start and end points
+
+#### link
+
+The edge of the node in the diagram only has the endpoint's id information, but does not know the specific location of the node. This statistical function is based on the location of nodes to calculate the location of edge points.
+
+```js
+var nodes = [// 节点信息：类别、ID，位置 x,y
+	{id: '0',name: '',type: 'start',x: 50,y: 10},
+	{id: '1',name: '步骤一',type: 'action',x: 50,y: 20},
+	{id: '2',name: '步骤二',type: 'action',x: 50,y: 30},
+	{id: '3',name: '条件',type: 'condition',x: 50,y: 40},
+	{id: '4.1',name: '分步骤一',type: 'action',x: 40,y: 50},
+	{id: '4.2',name: '分步骤二',type: 'action',x: 60,y: 50},
+	{id: '5',name: '汇总',type: 'action',x: 50,y: 60},
+	{id: '6',name: '',type: 'end',x: 50,y: 70}
+];
+var edges = [
+	{source: '0', target: '1'},
+	{source: '1', target: '2'},
+	{source: '2', target: '3'},
+	{source: '3', target: '4.1'},
+	{source: '3', target: '4.2'},
+	{source: '4.1', target: '5'},
+	{source: '4.2', target: '5'},
+	{source: '5', target: '6'}
+];
+
+edgeView.edge()
+	.position(Stat.link('source*target',nodes))
+	.color('#ccc');
+```
+
+As the node and the edge of the data source is different, so in practical applications, G2 will be the two as a different view to display, View the details of the `view`.
+
+method|description|Examples
+-----|-----|---
+link('source*target',nodes)| Generates a link to the specified nodes| [example](https://g2.alipay.com/demo/13-link/tree.html)
+link.weight('source*target*value',nodes)| Generates a weighted link with the specified node| 
+link.weight('source*target*sourceValue*toValue',nodes)| Generates a weighted link with the specified node,width source node's value and target node's value| 
