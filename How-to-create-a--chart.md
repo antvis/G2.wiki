@@ -69,4 +69,4 @@ chart.render();
 
 ## more
 
-When creating a chart, you may need to configure the style of the axis, the style of the legend, and adjust the contents of the tooltip. You can see the following sections
+When creating a chart, you may need to configure the style of the axis, the style of the legend, and adjust the contents of the tooltip. You can see the following sections[API](api)
