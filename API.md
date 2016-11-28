@@ -176,11 +176,13 @@ So we need to adjust the data so that the graphics do not overlap on the canvas.
 There are two ways to use adjust：
 
 * Use the geometry: pointJitter,pointDodge,intervalDodge,intervalStack and so on 
+
   ```js
    chart.pointDodge().position('x')
    chart.intervalStack().position('x*y').color('z')
   ```
 * Sets the parameters of the function
+
   ```js
    chart.point(['dodge']).position('x');
    chart.interval(['dodge','stack']).position('x*y').color('c').shape('d');
