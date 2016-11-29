@@ -1,7 +1,7 @@
 
 The syntax elements of G2 include the following sections:
 
-* Create the chart's syntax
+* Create/Destroy the chart's syntax
 * Set the data source, modify the data source and column definitions
 * Set the geometric element mapping
 * Change the coordinate system information
@@ -55,6 +55,26 @@ var plotCfg = {
 };
  
 ```
+
+### chart.render()
+
+Draw the chart
+
+### chart.clear()
+
+clear all the geometry of the chart, you can redefine the syntax of the graph.
+
+```js
+chart.clear();
+chart.point().position('x*y');
+chart.render();
+```
+
+### chart.destroy()
+
+Destroy the chart, remove the chart-related elements.
+
+####
 
 ## data operation methods
 
@@ -131,6 +151,12 @@ chart.col('sold',{min: 0, max: 100});
 ```
 
 Unlike chart.source(), you can call chart.col() at any time
+
+### chart.filter('colName',[]);
+
+Filter the data displayed on the chart，if the specified column is classified, the internal array is a specific classification. If the specified column is a continuous type, the array is the minimum value, the maximum value.
+
+This method will affect the legend, the option will be filtered out gray.
 
 ## geometry
 
@@ -771,3 +797,129 @@ chart.tooltip(true, {
   customFollow: false // whether the tooltip will follow the mouse, defaults to true, and follows.
 });
 ```
+
+### guide
+
+In addition to axis, legends, tooltip, some guide text, guide boxes, etc. need to be drawn on the chart, play a role in supporting the description.
+G2 also provides the following guide elements:
+
+* text: the guide text displays more details
+* Line: the guide line
+* rect: draws a rectangle and fills it with a color that represents a range of data
+* image: add extra image to add more background to the chart
+* tag: raws a line from the target to the description text, usually in front of the drawing
+* html: add a custom location specified html, usually displayed in front of graphics, display custom information
+
+![guide](https://zos.alipayobjects.com/skylark/attach/4080/1626/image.png)
+
+#### chart.guide().text(position,text,cfg)
+
+* position: The text position is an array [xValue, yValue]
+* text: the text of guide
+* cfg: text of the configuration information
+	+ fontSize `Number`
+	+ fontFamily  `String`
+	+ textAlign `String`, Sets or returns the current alignment for text content `top`,`left`,`center`
+	+ fill: fill color
+	+ textBaseline: Sets or returns the current text baseline used when drawing text,[detail](http://www.w3schools.com/tags/canvas_textbaseline.asp)
+	
+```js
+  chart.guide().text(['Ideal', 67], '越完美的钻石切割工艺集中', {
+    fill: colors[0],
+    textAlign: 'center'
+  });
+  chart.guide().text(['Fair', 63], '越差的钻石切割工艺分散', {
+    fill: colors[4],
+    textAlign: 'center'
+  });
+```
+
+![image](https://zos.alipayobjects.com/skylark/attach/4080/1626/image.png)
+
+#### chart.guide().line(from, to, cfg)
+
+* from: the starting point of the line, [xValue, yValue]
+* to: the end point of the line, [xValue, yValue]
+* cfg: the configuration of line
+   + stroke: the color of line
+   + lineWidth: line width
+   + lineDash: use array such as [0, 2, 2], show the dash
+
+```js
+chart.guide().line([caratAvg,0],[caratAvg,20000]);
+chart.guide().line([0,priceAvg],[4,priceAvg]);
+```
+
+![Snip20161129_3.png](https://zos.alipayobjects.com/skylark/attach/4080/1626/Snip201611293.png)
+
+#### chart.guide().tag(from, to, text, cfg)
+
+* from: the starting point of the line, [xValue, yValue]
+* to: the end point of the line, [xValue, yValue]
+* text: the text of tag
+* cfg: the configuration of tag
+ 
+```js
+// 添加辅助标记
+chart.guide().tag([startXValue, startYValue], [endXValue, startYValue], '文本', {
+  line: {
+    stroke: '#999',
+    lineDash: [0, 2, 2]
+  }, // line cfg
+  text: {
+    fill: '#666',
+    fontSize: '12',
+    textAlign: 'center'
+  }, // text cfg
+  rect: {
+    lineWidth: 0,
+    fill: '#999',
+    fillOpacity: 0.1
+  } // background cfg
+});
+```
+
+![guide](https://os.alipayobjects.com/rmsportal/ErVatUdyKTZKoUg.png)
+
+#### chart.guide().html(position, html, cfg)
+
+* position： use an array to represent the position of the text
+* html: the content of html, such as '<div>my text</div>'
+* cfg: the configuration of guide html
+   + align: the alignment of the specified point，support tr, tc, tl, br, bc, bl, lc, rc, cc 9 kinds of alignment
+   + offset: is an array representing the offset in some alignment, [x,y]
+   
+```js
+
+var point = [3.5,12000];
+//html字符串
+var tooltipHtml = "<span'>异常值</span>";
+chart.guide().html(point, tooltipHtml, {align:'br',offset:[10,0]});
+
+```
+
+#### chart.guide().image(start, [end], cfg);
+
+* start： is an array, the starting point of the image
+* end: is an array, the end point of the image
+* cfg: the configuration of guide image
+  + width: the width of the image, if no 'end' is set to take effect
+  + height:the height of the image, if no 'end' is set to take effect
+  + src: the source url of the image
+
+#### chart.guide().rect(start, end, cfg);
+
+* start： is an array, the starting point of the rect
+* end: is an array, the end point of the rect
+* cfg: the configuration of guide rect
+  + stroke
+  + lineWidth
+  + fill
+  + opacity
+  + fillOpacity
+  + strokeOpacity
+  + lineDash
+ 
+This chapter introduces the commonly used APIs, and more about facets, views, and custom shape functions are explained in separate chapters
+
+
