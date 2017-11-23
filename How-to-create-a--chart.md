@@ -47,7 +47,7 @@ var data = [
 
 // Step 1: create chart
 var chart = new G2.Chart({
-  id: 'container', // container ID
+  container: 'container', // container ID
   width : 800, // width of chart
   height : 400 // height of chart
 });
