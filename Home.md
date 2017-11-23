@@ -1,5 +1,5 @@
-# G2与可视化设计
+# G2
 
-## 内容
+## content
 
 [How to create a chart](How-to-create-a--chart)
