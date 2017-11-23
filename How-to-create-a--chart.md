@@ -9,13 +9,13 @@ Adding a chart requires only a few simple steps:
 ### create a new script
 
 ```js
-<script src="g2/index.js"></script>
+<script src="g2.js"></script>
 ```
 
 or use cdn file
 
 ```js
-<script src="https://as.alipayobjects.com/g/datavis/g2/2.1.3/index.js"></script>
+<script src="https://gw.alipayobjects.com/as/g/datavis/assets/1.0.5/g2/3.0.0/g2.min.js"></script>
 ```
 
 ### Create a chart container
@@ -47,7 +47,7 @@ var data = [
 
 // Step 1: create chart
 var chart = new G2.Chart({
-  id: 'c1', // container ID
+  id: 'container', // container ID
   width : 800, // width of chart
   height : 400 // height of chart
 });
@@ -69,4 +69,4 @@ chart.render();
 
 ## more
 
-When creating a chart, you may need to configure the style of the axis, the style of the legend, and adjust the contents of the tooltip. You can see the following sections[API](api)
+When creating a chart, you may need to configure the style of the axis, the style of the legend, and adjust the contents of the tooltip. You can see the following sections[API](https://antv.alipay.com/zh-cn/g2/3.x/api/index.html)
