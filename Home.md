@@ -2,4 +2,4 @@
 
 ## 内容
 
-[How to create a chart]()
+[How to create a chart](How-to-create-a--chart)
